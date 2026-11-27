@@ -1,11 +1,46 @@
-<div align="center">
+# The Golden Crumb
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Full-stack web application for **The Golden Crumb**, an artisan bakery and patisserie featuring an online storefront, pickup & local delivery checkout, custom celebration cake builder, bakery concierge assistant, and a protected staff management desk.
 
-  <h1>Built with AI Studio</h2>
+## Tech Stack
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Frontend:** React 19, TypeScript, Tailwind CSS v4, Motion, Lucide Icons
+- **Build Tooling:** Vite
+- **Backend:** Node.js, Express (`server.ts`) with JSON persistence (`server/store.ts`)
+- **Assistant:** Google Gemini SDK (`@google/genai`) served via `/api/chat`
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Features
 
-</div>
+- **Storefront & Menu:** Category and dietary filtering, expandable item descriptions, product quick-view modal, oven bake schedule, and direct **Order Now** or **Add to Bag** flows.
+- **Pickup & Local Delivery Checkout:** Supports both bakery pickup windows and local street delivery, order reference generation (`#GC-XXXX`), and live order tracking.
+- **Custom Celebration Cakes:** Interactive cake size, flavor, finish, and inscription estimator routed to staff inquiries.
+- **Bakery Concierge:** Live AI bakery assistant grounded in current menu availability, allergens, oven schedule, and store hours.
+- **Bakery Desk (`/admin`):** Passcode-protected dashboard with analytics, live order status management (`Pending Confirmation`, `Confirmed`, `Ready for Pickup`, `Delivered`, `Completed`, `Cancelled`), 1-click **Mark Delivered**, printable kitchen tickets, CSV exports, catalog & image uploads, and storefront settings.
+
+## Local Setup
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env` and set your values:
+   ```bash
+   cp .env.example .env
+   ```
+   - `GEMINI_API_KEY`: Google Gemini API key for `/api/chat`
+   - `BAKERY_ADMIN_PASSCODE`: Staff portal passcode (optional; can also be initialized via the `/admin` setup form)
+   - `APP_URL`: Base URL (e.g. `http://localhost:3000`)
+
+3. **Run in development:**
+   ```bash
+   npm run dev
+   ```
+   App and API server run together on `http://localhost:3000`.
+
+4. **Build and run for production:**
+   ```bash
+   npm run build
+   NODE_ENV=production npm start
+   ```

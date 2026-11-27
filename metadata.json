@@ -1,0 +1,6 @@
+{
+  "name": "The Golden Crumb",
+  "description": "Artisan bakery and patisserie crafting freshly baked sourdough breads, laminated butter croissants, seasonal pastries, and bespoke celebration cakes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
