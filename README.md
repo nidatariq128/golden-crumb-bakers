@@ -44,3 +44,28 @@ Full-stack web application for **The Golden Crumb**, an artisan bakery and patis
    npm run build
    NODE_ENV=production npm start
    ```
+
+## Cloudflare Deployment (Frontend + Backend + D1)
+
+This project includes a Cloudflare Worker (`worker.ts`), `wrangler.jsonc`, and a Cloudflare D1 SQLite schema (`schema.sql`) so the React frontend (`dist/`) and full `/api/*` backend run together on Cloudflare's free tier:
+
+1. **Create a D1 database:**
+   ```bash
+   npx wrangler d1 create the-golden-crumb-db
+   ```
+   Copy the `database_id` from the output into `wrangler.jsonc`.
+
+2. **Initialize the schema & set secrets:**
+   ```bash
+   npm run cf:db:init
+   npx wrangler secret put GEMINI_API_KEY
+   npx wrangler secret put SESSION_SECRET
+   # Optional: set BAKERY_ADMIN_PASSCODE via secret, or create it on first visit to /admin
+   npx wrangler secret put BAKERY_ADMIN_PASSCODE
+   ```
+
+3. **Build & deploy:**
+   ```bash
+   npm run cf:deploy
+   ```
+

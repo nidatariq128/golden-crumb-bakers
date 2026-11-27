@@ -8,4 +8,5 @@ coverage/
 !.env.example
 data/
 public/assets/aistudio/
+.wrangler/
 
