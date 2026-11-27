@@ -1,12 +1,12 @@
 node_modules/
-build/
-dist/
-coverage/
+/build/
+/dist/
+/coverage/
 .DS_Store
 *.log
 .env*
 !.env.example
-data/
-public/assets/aistudio/
-.wrangler/
+/data/
+/public/assets/aistudio/
+/.wrangler/
 
